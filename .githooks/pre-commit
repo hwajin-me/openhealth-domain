@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lint staged Kotlin files with ktlint before commit.
+git diff --cached --name-only --diff-filter=ACM | grep -Eq '\.kts?$' || exit 0
+exec ./gradlew --quiet ktlintCheck

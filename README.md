@@ -11,3 +11,13 @@ Requires JDK 25 (toolchain auto-provisioned).
 ```sh
 ./gradlew build
 ```
+
+## Lint
+
+[ktlint](https://pinterest.github.io/ktlint/) runs through Gradle and in a versioned `pre-commit` hook. Enable the hook once per clone:
+
+```sh
+./gradlew installGitHooks
+./gradlew ktlintCheck   # lint
+./gradlew ktlintFormat  # auto-fix
+```
