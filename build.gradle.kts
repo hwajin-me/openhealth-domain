@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.5.0"
     `java-library`
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
 group = "us.myong.openhealth"
@@ -18,4 +19,9 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+tasks.register<Exec>("installGitHooks") {
+    description = "Points git at the versioned hooks in .githooks."
+    commandLine("git", "config", "core.hooksPath", ".githooks")
 }
