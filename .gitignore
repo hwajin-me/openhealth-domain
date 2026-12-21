@@ -1,0 +1,37 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+out/
+local.properties
+
+# IDE and macOS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+.openidea/
+
+# Agents
+.claude/
+.codex/
+.serena/
+
+# JVM diagnostics
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Local environment and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.p12
+*.keystore
