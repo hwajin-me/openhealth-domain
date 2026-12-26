@@ -34,6 +34,8 @@ class PersonalConnectionTest :
                     "strava",
                     "hyundaicard",
                     "payinfo",
+                    "health-connect",
+                    "oura",
                 )
             PersonalProvider.entries.forEach {
                 val link = profile.connect(PersonalConnectionId(it.code), it, grant)

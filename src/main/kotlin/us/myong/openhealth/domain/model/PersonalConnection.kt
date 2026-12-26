@@ -22,6 +22,8 @@ public enum class PersonalProvider(
     STRAVA("strava"),
     HYUNDAI_CARD("hyundaicard"),
     PAY_INFO("payinfo"),
+    HEALTH_CONNECT("health-connect"),
+    OURA("oura"),
     ;
 
     public val namespace: Namespace = Namespace("urn:openhealth:provider:$code")
