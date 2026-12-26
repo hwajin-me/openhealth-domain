@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.5.0"
     `java-library`
+    jacoco
     id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
@@ -13,12 +14,24 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(kotlin("reflect"))
     testImplementation("io.kotest:kotest-runner-junit5:6.3.0")
     testImplementation("io.kotest:kotest-assertions-core:6.3.0")
 }
 
 tasks.test {
     useJUnitPlatform()
+}
+
+jacoco {
+    toolVersion = "0.8.16"
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+    }
 }
 
 tasks.register<Exec>("installGitHooks") {

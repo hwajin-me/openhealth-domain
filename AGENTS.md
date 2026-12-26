@@ -24,20 +24,19 @@
 
 ## Domain model package rules
 
-Base package `us.myong.openhealth.domain`. One package per bounded context, with the same layout in each:
+All consuming bounded contexts share this module. Keep a single package layout under `us.myong.openhealth.domain` without a bounded-context segment.
 
 ```text
-us.myong.openhealth.domain.<context>
+us.myong.openhealth.domain
 ├── model       entities, value objects, aggregates, enums, domain events
 ├── service     domain services
 ├── port        repository and external-capability interfaces
 └── error       domain exceptions or error types
 ```
 
-- `<context>` is a lowercase singular domain term (for example `care`, `terminology`, `template`, `activity`, `imports`, `analysis`). Do not put contexts under technical names such as `util`, `common` or `entity`.
-- `model` and `service` depend only on the Kotlin standard library and on `model` types of the same or another context's published types. `port` may reference `model`. Nothing in the domain depends on adapter packages.
-- Types shared by several contexts go in `us.myong.openhealth.domain.shared` (identifiers, time, units) and stay minimal.
-- One public aggregate root per file, named after the type. Keep package-private (`internal`) anything not part of the context's API; the module uses `explicitApi()`.
+- Place shared identifiers, terminology, time and units alongside clinical types in `model`. Keep context-specific workflows in the consuming applications.
+- `model` uses only Kotlin and JDK types. `service` and `port` may reference `model`. Nothing in the domain depends on adapter packages.
+- One public aggregate root per file, named after the type. Keep implementation details `internal` or private. The module uses `explicitApi()`.
 - Mirror main packages in `src/test/kotlin`. Test with Kotest specs (`FunSpec`) and synthetic fixtures.
 
 ## Verification

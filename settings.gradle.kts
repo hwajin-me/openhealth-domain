@@ -1,4 +1,5 @@
 rootProject.name = "openhealth-domain"
+include("adapter-jpa")
 
 pluginManagement {
     repositories {

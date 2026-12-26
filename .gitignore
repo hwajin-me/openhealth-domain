@@ -35,3 +35,6 @@ replay_pid*
 *.jks
 *.p12
 *.keystore
+
+# The local review patch includes context from the private reference application.
+/docs/legacy-ui-fixes.patch
